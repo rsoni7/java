@@ -1,0 +1,54 @@
+<div class="transaction-history">
+
+  <div class="content">
+    <div class="title-section">
+      <h2>Your Purchase History</h2>
+      <p *ngIf="transactions.length > 0">Total transactions: {{ transactions.length }}</p>
+      <p *ngIf="transactions.length === 0">No transactions yet. Start shopping to see your purchases here!</p>
+    </div>
+
+    <div class="transactions-list" *ngIf="transactions.length > 0">
+      <div *ngFor="let transaction of transactions" class="bx--tile transaction-card" (click)="goToTransactionDetail(transaction.id)">
+        <div class="transaction-header">
+          <div class="transaction-info">
+            <h3>{{ transaction.storeName }}</h3>
+            <p class="transaction-date">{{ formatDate(transaction.date) }}</p>
+          </div>
+          <div class="transaction-right">
+            <div class="transaction-total">
+              <h4>${{ transaction.total.toFixed(2) }}</h4>
+            </div>
+           
+ <div style="width: 80px; height: 20px; margin: 0px auto;">
+  <label style="font-size: 12px; font-weight: bold; ">Eco Score</label>
+  <canvas baseChart
+    [data]="getTransactionBarChartData(transaction.environmentalScore)"
+    [options]="barChartOptions"
+    [type]="barChartType">
+  </canvas>
+  <div style="font-size: 12px; text-align: center; margin-top: 2px; display: flex; justify-content: space-between;">
+    <span style="color: #e53935; font-weight: bold;">{{ (transaction.environmentalScore * 10) | number:'1.0-0' }}%</span>
+    <span style="color: #4caf50; font-weight: bold;">{{ ((10 - transaction.environmentalScore) * 10) | number:'1.0-0' }}%</span>
+  </div>
+</div>
+            
+          </div>
+        </div>
+        
+        <div class="transaction-id">
+          <small>Transaction ID: {{ transaction.id }}</small>
+        </div>
+        
+        <div class="click-hint">
+          <small>Click to view details →</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="transactions.length === 0">
+      <button class="bx--btn bx--btn--primary" (click)="goToStores()">
+        Start Shopping
+      </button>
+    </div>
+  </div>
+</div> 

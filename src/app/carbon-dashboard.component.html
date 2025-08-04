@@ -1,0 +1,175 @@
+<!-- Error Display -->
+<div *ngIf="error" class="error-banner">
+  <i class="fas fa-exclamation-triangle"></i>
+  {{ error }}
+</div>
+
+<!-- Main Dashboard Container -->
+<div class="carbon-dashboard" *ngIf="user">
+  <!-- Header Section -->
+  <div class="dashboard-header">
+    <div class="header-content">
+      <div class="welcome-section">
+        <h1>🌱 Carbon Emissions Dashboard</h1>
+        <p class="welcome-message">Welcome back, {{ user.fullName || user.username }}!</p>
+        <p class="subtitle">Track your environmental impact through your spending habits</p>
+      </div>
+      <div class="header-actions">
+        <!--<button class="logout-btn" (click)="logout()">
+          <i class="fas fa-sign-out-alt"></i>
+          Logout
+        </button>-->
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary-cards">
+    <div class="summary-card carbon-footprint">
+      <div class="card-icon">
+        <i class="fas fa-leaf"></i>
+      </div>
+      <div class="card-content">
+        <h3>Total Carbon Footprint</h3>
+        <div class="metric">{{ totalCarbonFootprint.toFixed(1) }} <span class="unit">kg CO2</span></div>
+        <p class="metric-description">Last 3 months</p>
+      </div>
+    </div>
+
+    <div class="summary-card monthly-average">
+      <div class="card-icon">
+        <i class="fas fa-chart-line"></i>
+      </div>
+      <div class="card-content">
+        <h3>Monthly Average</h3>
+        <div class="metric">{{ monthlyAverage.toFixed(1) }} <span class="unit">kg CO2</span></div>
+        <p class="metric-description">Per month</p>
+      </div>
+    </div>
+
+    <div class="summary-card eco-friendly">
+      <div class="card-icon">
+        <i class="fas fa-recycle"></i>
+      </div>
+      <div class="card-content">
+        <h3>Eco-Friendly Purchases</h3>
+        <div class="metric">{{ ecoFriendlyPercentage }}<span class="unit">%</span></div>
+        <p class="metric-description">Of your transactions</p>
+      </div>
+    </div>
+
+    <div class="summary-card total-transactions">
+      <div class="card-icon">
+        <i class="fas fa-shopping-bag"></i>
+      </div>
+      <div class="card-content">
+        <h3>Total Transactions</h3>
+        <div class="metric">{{ totalTransactions }}</div>
+        <p class="metric-description">Tracked purchases</p>
+        <button class="eco-tips-btn" (click)="generateEcoTips()">
+          <i class="fas fa-lightbulb"></i>
+          Get Personalized Eco-Tips ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div class="dashboard-content">
+    <!-- Chart Section -->
+    <div class="chart-section">
+      <div class="section-header">
+        <h2><i class="fas fa-chart-bar"></i> Monthly Carbon Emissions</h2>
+        <p>Track your environmental impact over time</p>
+      </div>
+      <div class="chart-container">
+        <canvas 
+          baseChart
+          [data]="barChartData"
+          [options]="barChartOptions"
+          [type]="barChartType"
+          #chart>
+        </canvas>
+      </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="transactions-section">
+      <div class="section-header">
+        <h2><i class="fas fa-receipt"></i> Recent Transactions</h2>
+        <p>Your latest purchases and their environmental impact</p>
+      </div>
+      <div class="transactions-list">
+        <div 
+          *ngFor="let transaction of recentTransactions" 
+          class="transaction-card"
+          [ngClass]="getCarbonImpactClass(transaction.carbonEmissions)">
+          
+          <div class="transaction-header">
+            <div class="merchant-info">
+              <h4>{{ transaction.merchant }}</h4>
+              <span class="category-badge">{{ transaction.category }}</span>
+              <span 
+                class="eco-badge" 
+                [ngClass]="{'eco-friendly': transaction.ecoFriendly, 'eco-unfriendly': !transaction.ecoFriendly}">
+                {{ transaction.ecoFriendly ? '🌿 Eco-Friendly' : '⚠️ High Impact' }}
+              </span>
+            </div>
+            <div class="transaction-amount">
+              ${{ transaction.amount.toFixed(2) }}
+            </div>
+          </div>
+
+          <div class="transaction-details">
+            <p class="description">{{ transaction.description }}</p>
+            <div class="transaction-meta">
+              <span class="date">
+                <i class="fas fa-calendar"></i>
+                {{ transaction.date | date:'MMM dd, yyyy' }}
+              </span>
+              <span class="carbon-impact" [ngClass]="getCarbonImpactClass(transaction.carbonEmissions)">
+                <i class="fas fa-leaf"></i>
+                {{ transaction.carbonEmissions.toFixed(1) }} kg CO2
+                <small>({{ getCarbonImpactText(transaction.carbonEmissions) }})</small>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Eco Tips Modal -->
+  <div class="modal-overlay" *ngIf="showEcoTipsModal" (click)="closeEcoTipsModal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3><i class="fas fa-lightbulb"></i> Personalized Eco-Tips</h3>
+        <button class="close-btn" (click)="closeEcoTipsModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="modal-body">
+        <div *ngIf="ecoTipsLoading" class="loading-spinner">
+          <i class="fas fa-spinner fa-spin"></i>
+          <p>Generating personalized eco-tips based on your spending patterns...</p>
+        </div>
+        
+        <div *ngIf="!ecoTipsLoading && ecoTips" class="eco-tips-content">
+          <div class="tips-intro">
+            <p>Based on your carbon footprint analysis, here are personalized recommendations to reduce your environmental impact:</p>
+          </div>
+          <div class="tips-list">
+            <div *ngFor="let tip of ecoTips.split('\n\n')" class="tip-item">
+              {{ tip }}
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="modal-footer">
+        <button class="btn-secondary" (click)="closeEcoTipsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

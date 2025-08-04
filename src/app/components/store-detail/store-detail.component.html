@@ -1,0 +1,111 @@
+<div class="store-detail" *ngIf="store">
+
+  <div class="content">
+    <div class="store-header title-section">
+      <img *ngIf="store.logoUrl" [src]="store.logoUrl" alt="{{ store.name }} Logo" class="store-logo" height="48" />
+
+      <!--      <h2>{{ store.name }}</h2>-->
+      <p>{{ store.description }}</p>
+    </div>
+
+    <div class="layout">
+      <div class="products-section">
+        <h3>Products</h3>
+        <div class="products-grid">
+          <div *ngFor="let product of store.products" class="bx--tile product-card">
+            <div class="product-info">
+              <h4>{{ product.name }}</h4>
+              <p class="description">{{ product.description }}</p>
+              <p class="price">${{ product.price.toFixed(2) }}</p>
+            </div>
+
+            <div class="product-actions">
+              <div class="quantity-controls" *ngIf="getProductQuantityInCart(product.id) > 0">
+                <button
+                  class="bx--btn bx--btn--ghost bx--btn--sm"
+                  (click)="updateQuantity(product.id, getProductQuantityInCart(product.id) - 1)">
+                  -
+                </button>
+                <span class="quantity">{{ getProductQuantityInCart(product.id) }}</span>
+                <button
+                  class="bx--btn bx--btn--ghost bx--btn--sm"
+                  (click)="updateQuantity(product.id, getProductQuantityInCart(product.id) + 1)">
+                  +
+                </button>
+              </div>
+
+              <button
+                class="bx--btn bx--btn--primary bx--btn--sm"
+                (click)="addToCart(product)">
+                {{ getProductQuantityInCart(product.id) > 0 ? 'Add More' : 'Add to Cart' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cart-section">
+        <div class="cart-sticky">
+          <h3>Shopping Cart</h3>
+
+          <div class="cart-items" *ngIf="cartItems.length > 0; else emptyCart">
+            <div class="cart-item" *ngFor="let item of cartItems">
+              <div class="item-info">
+                <h5>{{ item.product.name }}</h5>
+                <p>${{ item.product.price.toFixed(2) }} each</p>
+              </div>
+              <div class="item-controls">
+                <div class="quantity-controls">
+                  <button
+                    class="bx--btn bx--btn--ghost bx--btn--sm"
+                    (click)="updateQuantity(item.product.id, item.quantity - 1)">
+                    -
+                  </button>
+                  <span class="quantity">{{ item.quantity }}</span>
+                  <button
+                    class="bx--btn bx--btn--ghost bx--btn--sm"
+                    (click)="updateQuantity(item.product.id, item.quantity + 1)">
+                    +
+                  </button>
+                </div>
+                <button
+                  class="bx--btn bx--btn--danger--ghost bx--btn--sm"
+                  (click)="removeFromCart(item.product.id)">
+                  Remove
+                </button>
+              </div>
+              <div class="item-total">
+                ${{ (item.product.price * item.quantity).toFixed(2) }}
+              </div>
+            </div>
+
+            <div class="cart-total">
+              <h4>Total: ${{ cartTotal.toFixed(2) }}</h4>
+            </div>
+
+            <button
+              class="bx--btn bx--btn--primary buy-button"
+              (click)="buyItems()">
+              Buy Items
+            </button>
+          </div>
+
+          <ng-template #emptyCart>
+            <p class="empty-cart">Your cart is empty. Add some items to get started!</p>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog -->
+  <app-confirmation-dialog
+    [isVisible]="showConfirmationDialog"
+    title="Confirm Purchase"
+    message="Would you like to buy these items?"
+    [cartItems]="cartItems"
+    [total]="cartTotal"
+    (confirm)="onConfirmPurchase()"
+    (cancel)="onCancelPurchase()">
+  </app-confirmation-dialog>
+</div>

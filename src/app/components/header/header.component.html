@@ -1,0 +1,18 @@
+<header class="bx--header">
+  <div class="bx--header__name">
+    <img src="assets/img/logo.png" alt="Logo" class="header-logo" height="32" />
+  </div>
+  <nav class="bx--header__nav">
+    <button class="bx--btn bx--btn--ghost" (click)="goToHome()">Home</button>
+    <button class="bx--btn bx--btn--ghost" (click)="goToDashboard()">Dashboard</button>
+    <button class="bx--btn bx--btn--ghost" (click)="goToStores()">Stores</button>
+    <button class="bx--btn bx--btn--ghost" (click)="goToEnvironmentalFacts()">Environmental Facts</button>
+    <button
+      class="bx--btn bx--btn--ghost" (click)="goToTransactions()" *ngIf="showTransactionsButton">View Transactions
+    </button>
+    <button
+      class="bx--btn bx--btn--danger--ghost" (click)="onClearHistory()" *ngIf="showClearButton"> Clear History
+    </button>
+    <button class="bx--btn bx--btn--danger--ghost" (click)="logout()" style="margin-left: 700px;">Logout</button>
+  </nav>
+</header>

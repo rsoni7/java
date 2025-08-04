@@ -1,0 +1,147 @@
+/* You can add global styles to this file, and also import other style files */
+@import "/node_modules/carbon-components/scss/globals/scss/styles.scss";
+/* Additional Carbon-like styles for better appearance */
+:root {
+  --cds-background: #f4f4f4;
+  --cds-layer-01: #E6F5DB;
+  --cds-text-primary: #161616;
+  --cds-text-secondary: #525252;
+  --cds-text-helper: #6f6f6f;
+  --cds-border-subtle: #e0e0e0;
+  --cds-border-strong: #8d8d8d;
+}
+
+body {
+  margin: 0;
+  font-family: 'IBM Plex Sans', Arial, sans-serif;
+  background-color: var(--cds-background);
+  color: var(--cds-text-primary);
+}
+
+/* Ensure Carbon button styles work properly */
+.bx--btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: 0.16px;
+  min-height: 48px;
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s;
+  margin: 2px;
+}
+
+.bx--btn--primary {
+  background-color: hsl(120, 95%, 16%);
+  color: #ffffff;
+  border-color: hsl(120, 95%, 16%);
+}
+
+.bx--btn--primary:hover {
+  background-color: hsl(120, 95%, 16%);
+}
+
+.bx--btn--ghost {
+  background-color: transparent;
+  color: hsl(120, 95%, 16%);
+  border-color: transparent;
+}
+
+
+// .bx--btn--ghost:hover {
+//   background-color: #e5f6ff;
+// }
+
+.bx--btn--danger--ghost {
+  background-color: transparent;
+  color: #000000;
+  border-color: transparent;
+}
+
+.bx--btn--danger--ghost:hover {
+  background-color: #4bf051;
+}
+
+.bx--btn--sm {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Carbon tile styles */
+.bx--tile {
+  background-color: var(--cds-layer-01);
+  border: 1px solid var(--cds-border-subtle);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.bx--tile--clickable {
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.bx--tile--clickable:hover {
+  background-color: #76BA1B;
+}
+
+.store-logo {
+  margin-right: 10px;
+  vertical-align: middle;
+  height: 100px;
+  width: auto;
+}
+
+.header-logo {
+  margin-right: 12px;
+  vertical-align: bottom;
+  height: 100px;
+  width: auto;
+}
+
+/* Carbon header styles */
+.bx--header {
+  background-color: #4CAF50;
+  color: #ffffff;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  margin-bottom: 24px;
+}
+
+.bx--header__name h1 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  color: #ffffff;
+}
+
+.bx--header__nav {
+  display: flex;
+  gap: 5px;
+}
+
+.bx--header .bx--btn--ghost {
+  color: #ffffff;
+  border-color: transparent;
+  margin:0
+}
+
+.bx--header .bx--btn--ghost:hover {
+    background-color:#353535;
+    height: 48px;
+
+}
+
+// .title-section{
+//     padding:24px;
+// }

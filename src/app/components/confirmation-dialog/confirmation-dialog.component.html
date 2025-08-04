@@ -1,0 +1,28 @@
+<div class="dialog-overlay" *ngIf="isVisible" (click)="onCancel()">
+  <div class="dialog-content" (click)="$event.stopPropagation()">
+    <div class="dialog-header">
+      <h3>{{ title }}</h3>
+    </div>
+    <div class="dialog-body">
+      <p>{{ message }}</p>
+      <div class="cart-summary" *ngIf="cartItems && cartItems.length > 0">
+        <h4>Items in your cart:</h4>
+        <div class="cart-item" *ngFor="let item of cartItems">
+          <span>{{ item.product.name }} x {{ item.quantity }}</span>
+          <span>${{ (item.product.price * item.quantity).toFixed(2) }}</span>
+        </div>
+        <div class="cart-total">
+          <strong>Total: ${{ total.toFixed(2) }}</strong>
+        </div>
+      </div>
+    </div>
+    <div class="dialog-actions">
+      <button class="bx--btn bx--btn--secondary" (click)="onCancel()">
+        Cancel
+      </button>
+      <button class="bx--btn bx--btn--primary" (click)="onConfirm()">
+        Continue
+      </button>
+    </div>
+  </div>
+</div> 

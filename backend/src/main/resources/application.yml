@@ -1,0 +1,53 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: greenbank-backend
+  
+  datasource:
+    url: jdbc:h2:mem:greenbank
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+
+greenbank:
+  security:
+    jwt:
+      secret-key: "myUltraSuperSecureSecretKeyForJWTs1234567890!@#$ABCDEF"
+      expiration: 86400000 # 24 hours in milliseconds
+  
+  carbon:
+    api:
+      base-url: "https://api.carbonfootprint.com"
+      timeout: 5000
+    
+  merchants:
+    sustainability:
+      high-impact: 10.0
+      medium-impact: 5.0
+      low-impact: 1.0
+
+logging:
+  level:
+    com.vibe.greenbank: DEBUG
+    org.springframework.security: DEBUG

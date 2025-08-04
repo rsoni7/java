@@ -1,0 +1,10 @@
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<!-- Dashboard User Info Section -->
+<div class="dashboard-user-info" *ngIf="user">
+  <h2>Welcome, {{ user.fullName || user.username }}</h2>
+  <p>Email: {{ user.email }}</p>
+  <p>Account Balance: {{ accountBalance | number:'1.2-2' }}</p>
+  <p>Carbon Score: {{ carbonScore }}</p>
+  <p>Sustainability Level: {{ sustainabilityLevel }}</p>
+</div>

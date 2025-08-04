@@ -1,0 +1,91 @@
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.dialog-content {
+  background: white;
+  border-radius: 8px;
+  padding: 24px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.dialog-header {
+  margin-bottom: 16px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 12px;
+}
+
+.dialog-header h3 {
+  margin: 0;
+  color: #161616;
+  font-size: 1.25rem;
+}
+
+.dialog-body {
+  margin-bottom: 24px;
+}
+
+.dialog-body p {
+  margin: 0 0 16px 0;
+  color: #525252;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.cart-summary {
+  background: #f4f4f4;
+  border-radius: 6px;
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.cart-summary h4 {
+  margin: 0 0 12px 0;
+  color: #161616;
+  font-size: 1rem;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0 0 0;
+  margin-top: 12px;
+  border-top: 2px solid #e0e0e0;
+  font-size: 1.1rem;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.dialog-actions button {
+  min-width: 100px;
+} 

@@ -1,0 +1,228 @@
+.environmental-data {
+  min-height: 100vh;
+  background-color: #f4f4f4;
+
+  .content {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    .title-section {
+      text-align: center;
+      margin-bottom: 2rem;
+
+      h2 {
+        color: #333;
+        margin-bottom: 0.5rem;
+      }
+
+      p {
+        color: #666;
+        font-size: 1.1rem;
+      }
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+
+      .metric-card {
+        text-align: center;
+        padding: 2rem 1.5rem;
+        transition: transform 0.2s ease;
+
+        &:hover {
+          transform: translateY(-2px);
+        }
+
+        .metric-icon {
+          font-size: 2.5rem;
+          margin-bottom: 1rem;
+        }
+
+        h3 {
+          color: #333;
+          margin-bottom: 1rem;
+          font-size: 1.1rem;
+        }
+
+        .metric-value {
+          font-size: 2.5rem;
+          font-weight: bold;
+          color: #0f62fe;
+          margin-bottom: 0.5rem;
+
+          &.eco-percentage {
+            color: #42be65;
+          }
+
+          // Score-based coloring
+          &.score-excellent {
+            color: #198038;
+          }
+
+          &.score-good {
+            color: #42be65;
+          }
+
+          &.score-fair {
+            color: #f1c21b;
+          }
+
+          &.score-poor {
+            color: #ff832b;
+          }
+
+          &.score-very-poor {
+            color: #da1e28;
+          }
+        }
+
+        .metric-description {
+          color: #666;
+          font-size: 0.9rem;
+          margin: 0;
+        }
+      }
+    }
+
+    .store-performance {
+      margin-bottom: 3rem;
+
+      h3 {
+        color: #0f62fe;
+        margin-bottom: 1.5rem;
+        font-size: 1.5rem;
+      }
+
+      .performance-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+
+        .performance-card {
+          padding: 1.5rem;
+          transition: transform 0.2s ease;
+
+          &:hover {
+            transform: translateY(-2px);
+          }
+
+          .performance-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+
+            .performance-icon {
+              font-size: 1.5rem;
+              margin-right: 0.5rem;
+            }
+
+            h4 {
+              color: #333;
+              margin: 0;
+              font-size: 1.1rem;
+            }
+          }
+
+          .store-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #0f62fe;
+          }
+
+          p {
+            color: #666;
+            margin: 0;
+            font-size: 0.9rem;
+          }
+
+          &.best-store {
+            border-left: 4px solid #42be65;
+          }
+
+          &.worst-store {
+            border-left: 4px solid #ff832b;
+          }
+        }
+      }
+    }
+
+    .insights-section {
+      margin-bottom: 3rem;
+
+      h3 {
+        color: #0f62fe;
+        margin-bottom: 1.5rem;
+        font-size: 1.5rem;
+      }
+
+      .insights-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 1.5rem;
+
+        .insight-card {
+          padding: 1.5rem;
+          transition: transform 0.2s ease;
+
+          &:hover {
+            transform: translateY(-2px);
+          }
+
+          h4 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+          }
+
+          p {
+            color: #525252;
+            line-height: 1.6;
+            margin: 0;
+          }
+        }
+      }
+    }
+
+    .navigation-section {
+      text-align: center;
+      margin-top: 2rem;
+
+      .bx--btn {
+        margin: 0 0.5rem 1rem 0.5rem;
+
+        @media (max-width: 768px) {
+          display: block;
+          width: 100%;
+          margin: 0.5rem 0;
+        }
+      }
+    }
+  }
+
+  // Responsive design
+  @media (max-width: 768px) {
+    .content {
+      padding: 1rem;
+
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .performance-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .insights-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+} 

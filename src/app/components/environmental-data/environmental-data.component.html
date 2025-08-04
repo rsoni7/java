@@ -1,0 +1,95 @@
+<div class="environmental-data">
+
+  <div class="content">
+    <div class="title-section">
+      <h2>Your Environmental Analytics</h2>
+      <p>Data-driven insights about your shopping impact</p>
+    </div>
+
+    <!-- Key Metrics Section -->
+    <div class="metrics-grid">
+      <div class="bx--tile metric-card">
+        <div class="metric-icon">📊</div>
+        <h3>Total Transactions</h3>
+        <div class="metric-value">{{ totalTransactions }}</div>
+        <p class="metric-description">Shopping sessions tracked</p>
+      </div>
+
+      <div class="bx--tile metric-card">
+        <div class="metric-icon">🌱</div>
+        <h3>Average Eco Score</h3>
+        <div class="metric-value" [ngClass]="getScoreClass(averageScore)">{{ averageScore }}/10</div>
+        <p class="metric-description">Your overall environmental impact</p>
+      </div>
+
+      <div class="bx--tile metric-card">
+        <div class="metric-icon">✅</div>
+        <h3>Eco-Friendly Purchases</h3>
+        <div class="metric-value eco-percentage">{{ ecoFriendlyPercentage }}%</div>
+        <p class="metric-description">Of your total transactions</p>
+      </div>
+    </div>
+
+    <!-- Store Performance Section -->
+    <div class="store-performance" *ngIf="totalTransactions > 0">
+      <h3>Store Performance</h3>
+      <div class="performance-grid">
+        <div class="bx--tile performance-card best-store">
+          <div class="performance-header">
+            <span class="performance-icon">🏆</span>
+            <h4>Most Eco-Friendly</h4>
+          </div>
+          <div class="store-name">{{ bestStore || 'No data yet' }}</div>
+          <p>Your most sustainable choice</p>
+        </div>
+
+        <div class="bx--tile performance-card worst-store">
+          <div class="performance-header">
+            <span class="performance-icon">⚠️</span>
+            <h4>Least Eco-Friendly</h4>
+          </div>
+          <div class="store-name">{{ worstStore || 'No data yet' }}</div>
+          <p>Consider alternatives here</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Insights Section -->
+    <div class="insights-section">
+      <h3>Environmental Insights</h3>
+      <div class="insights-grid">
+        <div class="bx--tile insight-card" *ngIf="totalTransactions > 0">
+          <h4>📈 Impact Trend</h4>
+          <p *ngIf="averageScore <= 4">You're doing great! Your average eco score shows you're making environmentally conscious choices.</p>
+          <p *ngIf="averageScore > 4 && averageScore <= 6">You're on the right track, but there's room for improvement in your shopping choices.</p>
+          <p *ngIf="averageScore > 6">Consider focusing on more eco-friendly stores to reduce your environmental impact.</p>
+        </div>
+
+        <div class="bx--tile insight-card" *ngIf="totalTransactions > 0">
+          <h4>💡 Recommendations</h4>
+          <p *ngIf="ecoFriendlyPercentage >= 70">Excellent eco-consciousness! Keep up the sustainable shopping habits.</p>
+          <p *ngIf="ecoFriendlyPercentage >= 40 && ecoFriendlyPercentage < 70">Try to increase your eco-friendly purchases to reach 70% or higher.</p>
+          <p *ngIf="ecoFriendlyPercentage < 40">Focus on choosing stores with better environmental ratings to improve your impact.</p>
+        </div>
+
+        <div class="bx--tile insight-card" *ngIf="totalTransactions === 0">
+          <h4>🛍️ Start Shopping</h4>
+          <p>Begin making purchases to see your environmental data and analytics here. We'll track your eco-friendly choices!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Section -->
+    <div class="navigation-section">
+      <button class="bx--btn bx--btn--secondary" (click)="goToEnvironmentalFacts()">
+        View Environmental Facts
+      </button>
+      <button class="bx--btn bx--btn--secondary" (click)="goToTransactions()">
+        View Transactions
+      </button>
+      <button class="bx--btn bx--btn--primary" (click)="goToStores()">
+        Back to Stores
+      </button>
+    </div>
+  </div>
+</div> 

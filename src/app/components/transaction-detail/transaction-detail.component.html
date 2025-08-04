@@ -1,0 +1,139 @@
+<div class="transaction-detail" *ngIf="transaction">
+
+  <div class="content">
+    <!-- Transaction Header -->
+    <div class="transaction-header">
+      <div class="header-info">
+        <h2>{{ transaction.storeName }}</h2>
+        <p class="transaction-date">{{ formatDate(transaction.date) }}</p>
+        <p class="transaction-id">Transaction ID: {{ transaction.id }}</p>
+      </div>
+      <div class="header-summary">
+        <div class="total-amount">
+          <h3>${{ transaction.total.toFixed(2) }}</h3>
+          <p>Total Amount</p>
+        </div>
+        <div class="environmental-score" [ngClass]="getEnvironmentalScoreClass(transaction.environmentalScore)">
+          <div class="score-label">Eco Score</div>
+          <div class="score-value">{{ transaction.environmentalScore }}/10</div>
+          <div class="score-description">{{ getEnvironmentalDescription(transaction.environmentalScore) }}</div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- Environmental Impact Analysis -->
+    <div class="environmental-analysis">
+      <h3>Environmental Impact Analysis</h3>
+      <div class="bx--tile analysis-card">
+        <div class="impact-details">
+          <h4>Store Environmental Rating</h4>
+          <div style="max-width: 300px; margin: 0 auto 1rem auto;">
+            <canvas baseChart
+              [data]="pieChartData"
+              [type]="pieChartType"
+              [options]="pieChartOptions">
+            </canvas>
+          </div>
+          <div style="text-align: center; margin: 1rem 0;">
+            <p style="color: #24a148; font-weight: 600; margin: 0.5rem 0 0 0; font-size: 1.1rem;">Make purchases that help to save our Earth!</p>
+          </div>
+          <div class="rating-explanation">
+            <p *ngIf="transaction.environmentalScore <= 2">This store has excellent environmental practices with minimal ecological impact.</p>
+            <p *ngIf="transaction.environmentalScore > 2 && transaction.environmentalScore <= 4">This store demonstrates good environmental responsibility with sustainable practices.</p>
+            <p *ngIf="transaction.environmentalScore > 4 && transaction.environmentalScore <= 6">This store has moderate environmental impact with room for improvement.</p>
+            <p *ngIf="transaction.environmentalScore > 6 && transaction.environmentalScore <= 8">This store has concerning environmental practices that negatively impact the planet.</p>
+            <p *ngIf="transaction.environmentalScore > 8">This store has poor environmental practices with significant negative ecological impact.</p>
+            <div style="margin-top: 0.5rem; color: #1d1d1e; font-weight: 500;">More Info: Environmental ratings are based on store practices, supply chain, and sustainability data.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Positive Reinforcement for Good Choices -->
+    <div class="positive-reinforcement" *ngIf="transaction && getEcoPercentage() <= 40">
+      <div class="bx--tile celebration-card" [ngClass]="getCelebrationClass()">
+        <div class="firework" *ngIf="getEcoPercentage() <= 20"></div>
+        <div class="firework" *ngIf="getEcoPercentage() <= 20"></div>
+        <div class="firework" *ngIf="getEcoPercentage() <= 20"></div>
+        <div class="firework" *ngIf="getEcoPercentage() <= 20"></div>
+        <div class="firework" *ngIf="getEcoPercentage() <= 20"></div>
+        <div class="firework" *ngIf="getEcoPercentage() <= 20"></div>
+        <div class="firework" *ngIf="getEcoPercentage() <= 20"></div>
+        <div class="firework" *ngIf="getEcoPercentage() <= 20"></div>
+        <div class="celebration-content">
+          <div class="celebration-icon" *ngIf="getEcoPercentage() <= 20">🎉</div>
+          <div class="celebration-icon" *ngIf="getEcoPercentage() > 20 && getEcoPercentage() <= 40">👍</div>
+          <h3 *ngIf="getEcoPercentage() <= 20">Great Choice!</h3>
+          <h3 *ngIf="getEcoPercentage() > 20 && getEcoPercentage() <= 40">Good Choice!</h3>
+          <p *ngIf="getEcoPercentage() <= 20">You made an environmentally conscious decision by shopping at {{ transaction.storeName }}. Keep up the sustainable shopping habits!</p>
+          <p *ngIf="getEcoPercentage() > 20 && getEcoPercentage() <= 40">You made a decent choice at {{ transaction.storeName }}. Try to make it even better next time!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Could be Better Message (for high environmental scores) -->
+    <div class="positive-reinforcement" *ngIf="transaction && getEcoPercentage() > 40">
+      <div class="bx--tile celebration-card" [ngClass]="getCelebrationClass()">
+        <div class="celebration-content">
+          <div class="celebration-icon">💡</div>
+          <h3>Could be Better</h3>
+          <p>Your choice at {{ transaction.storeName }} harms our Earth. Please reduce buying these products and consider eco-friendly alternatives for a greener future!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alternative Stores (shown only for poor environmental scores) -->
+    <div class="alternative-stores" *ngIf="alternativeStores.length > 0">
+      <h3>🌱 Eco-Friendly Alternatives</h3>
+      <p class="alternatives-intro">Since this store has a high environmental impact, consider these eco-friendly alternatives for future shopping:</p>
+      
+      <div class="alternatives-grid">
+        <div class="bx--tile alternative-card" *ngFor="let store of alternativeStores" (click)="goToStore(store.id)">
+          <div class="alternative-header">
+            <h4>{{ store.name }}</h4>
+            <div class="alternative-score" [ngClass]="getEnvironmentalScoreClass(getStoreEnvironmentalScore(store.name))">
+              {{ getStoreEnvironmentalScore(store.name) }}/10
+            </div>
+          </div>
+          <p class="alternative-description">{{ store.description }}</p>
+          <div class="alternative-benefits">
+            <p class="benefit" *ngIf="getStoreEnvironmentalScore(store.name) <= 2">✅ Excellent for the environment</p>
+            <p class="benefit" *ngIf="getStoreEnvironmentalScore(store.name) > 2 && getStoreEnvironmentalScore(store.name) <= 4">✅ Environmentally responsible</p>
+          </div>
+          <button class="bx--btn bx--btn--secondary" (click)="goToStore(store.id); $event.stopPropagation()">
+            Shop Here Instead
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation-section">
+      <button class="bx--btn bx--btn--secondary" (click)="goToTransactions()">
+        ← Back to Transactions
+      </button>
+      <button class="bx--btn bx--btn--primary" (click)="goToStores()">
+        Continue Shopping
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Not Found State -->
+<div class="transaction-not-found" *ngIf="!transaction">
+  <app-header 
+    title="Transaction Not Found"
+    [showTransactionsButton]="true">
+  </app-header>
+  <div class="content">
+    <div class="not-found-message">
+      <h2>Transaction Not Found</h2>
+      <p>The requested transaction could not be found.</p>
+      <button class="bx--btn bx--btn--primary" (click)="goToTransactions()">
+        View All Transactions
+      </button>
+    </div>
+  </div>
+</div> 

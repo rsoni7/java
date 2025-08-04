@@ -1,0 +1,29 @@
+<div class="cart-summary" *ngIf="cartItems.length > 0">
+  <h3>Your Cart</h3>
+  <div class="cart-items">
+    <div *ngFor="let item of cartItems" class="cart-item">
+      <span>{{ item.product.name }}</span>
+      <input type="number" min="1" [(ngModel)]="item.quantity" (change)="updateQuantity(item.product.id, item.quantity)">
+      <span>x ${{ item.product.price }}</span>
+      <button (click)="removeFromCart(item.product.id)">Remove</button>
+    </div>
+  </div>
+  <div class="cart-total">
+    <b>Total:</b> ${{ cartTotal.toFixed(2) }}
+  </div>
+  <button (click)="checkout()" class="checkout-btn">Checkout</button>
+</div>
+<div *ngIf="cartItems.length === 0">
+  <p>Your cart is empty.</p>
+</div>
+
+<!-- Confirmation Dialog -->
+<app-confirmation-dialog
+  [isVisible]="showConfirmationDialog"
+  title="Confirm Purchase"
+  message="Would you like to buy these items?"
+  [cartItems]="cartItems"
+  [total]="cartTotal"
+  (confirm)="onConfirmPurchase()"
+  (cancel)="onCancelPurchase()">
+</app-confirmation-dialog>

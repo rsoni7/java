@@ -1,0 +1,24 @@
+<div class="store-list">
+
+  <div class="content">
+    <div class="title-section">
+      <h2>Select a Store</h2>
+      <p>Choose from our 10 amazing stores to start shopping</p>
+    </div>
+
+    <div class="stores-grid">
+      <div
+        *ngFor="let store of stores"
+        class="bx--tile bx--tile--clickable store-card"
+        (click)="onStoreSelect(store)">
+        <img *ngIf="store.logoUrl" [src]="store.logoUrl" alt="{{ store.name }} Logo" class="store-logo" height="80" />
+
+        <!--        <h3>{{ store.name }}</h3>-->
+        <p>{{ store.description }}</p>
+        <div class="store-info">
+          <span class="product-count">{{ store.products.length }} products available</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
